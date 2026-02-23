@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home - RNHS SHS</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Hider Button Styling */
+        .toggle-btn {
+            background-color: #7a6000;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 20px 0;
+            transition: background 0.3s;
+        }
+
+        .toggle-btn:hover {
+            background-color: #ffcc00;
+            color: #4a3c00;
+        }
+
+        /* Resume Container (Hidden by default) */
+        #resume-section {
+            display: none; 
+            background: #fff8b3;
+            padding: 40px 20px;
+            margin-top: 20px;
+            border-radius: 15px;
+        }
+
+        /* Resume Layout Styles */
+        .resume-box {
+            width: 95%;
+            max-width: 1000px;
+            margin: auto;
+            display: flex;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            border: 3px solid #ffd84d;
+            text-align: left;
+        }
+
+        .sidebar {
+            width: 35%;
+            background: linear-gradient(180deg, #ffdf55, #ffcf1d);
+            color: #4a3c00;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .sidebar img.profile-pic {
+            width: 150px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid #ffe066;
+            margin-bottom: 20px;
+        }
+
+        .content {
+            width: 65%;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-gap: 15px;
+            background: #fff;
+        }
+
+        .section-box {
+            background: linear-gradient(135deg, #fff5b3, #ffef80);
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 2px solid #ffd84d;
+        }
+
+        .section-box h2 {
+            font-size: 18px;
+            color: #7a6000;
+            border-left: 5px solid #ffcc00;
+            padding-left: 10px;
+            margin: 0 0 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .resume-box { flex-direction: column; }
+            .sidebar, .content { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header><h1>Rosales National High School</h1></header>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="strand.html">Strand</a>
+        <a href="mission_vision.html">Mission & Vision</a>
+        <a href="events.html" class="active">Events</a>
+        <a href="contact.html">Contact</a>
+        <a href="index.html" class="logout-btn" onclick="return confirm('Log out from the portal?')">Log-out</a>    </nav>
+
+    <div class="container" style="text-align: center;">
+        <h3>Welcome to the Student Portal</h3>
+        <img src="school.jpg" width="100%" style="border-radius:10px; max-width: 500px;" alt="School Image">
+        <p>Use the navigation above to browse school information.</p>
+
+        <button class="toggle-btn" onclick="toggleResume()">View Student Resume</button>
+
+        <div id="resume-section">
+            <div class="resume-box">
+                <div class="sidebar">
+                    <img src="person 2.jpg" alt="Profile Photo" class="profile-pic">
+                    <h1>Sandra Marie A. Solis</h1>
+                    <p><strong>Contact:</strong> 09306554659</p>
+                    <p><strong>Email:</strong> solisandramarie@gmail.com</p>
+                    <p><strong>Address:</strong> Brgy. Carmen East, Zone-5, Rosales, Pangasinan</p>
+                </div>
+
+                <div class="content">
+                    <div class="section-box">
+                        <h2>Objective</h2>
+                        <p>To gain hands-on experience and develop technical and professional skills during Work Immersion.</p>
+                    </div>
+
+                    <div class="section-box">
+                        <h2>Education</h2>
+                        <p><strong>Senior High School:</strong> Rosales National High School (2025–2026) — TVL</p>
+                        <p><strong>Junior High School:</strong> Robert B. Estrella Memorial National High School</p>
+                        <p><strong>Elementary:</strong> Carmen Elementary School (2019–2020)</p>
+                    </div>
+
+                    <div class="section-box">
+                        <h2>Skills</h2>
+                        <ul style="list-style-position: inside; padding: 0; text-align: left;">
+                            <li>Organization</li>
+                            <li>Communication Skills</li>
+                            <li>Team Work</li>
+                            <li>Responsibility</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        function toggleResume() {
+            var x = document.getElementById("resume-section");
+            var btn = document.querySelector(".toggle-btn");
+            if (x.style.display === "none" || x.style.display === "") {
+                x.style.display = "block";
+                btn.innerHTML = "Hide Student Resume";
+            } else {
+                x.style.display = "none";
+                btn.innerHTML = "View Student Resume";
+            }
+        }
+    </script>
+    <footer>© 2026 Rosales National High School | All right reserved by: Sandra Marie A. Solis</footer>
+</body>
+</html>

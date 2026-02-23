@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RNHS Student Portal - Access</title>
+    <style>
+        :root {
+            --primary-brown: #4a3c00;
+            --muted-gold: #7a6000;
+            --accent-yellow: #ffcc00;
+            --bg-yellow: #fff8b3;
+            --sidebar-gradient: linear-gradient(180deg, #ffdf55, #ffcf1d);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-yellow);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            color: var(--primary-brown);
+        }
+
+        .auth-card {
+            background: #ffffff;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(255, 200, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            border: 3px solid #ffd84d;
+            text-align: center;
+        }
+
+        /* Tabs for switching between Login and Sign Up */
+        .tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--muted-gold);
+            transition: 0.3s;
+        }
+
+        .tab.active {
+            color: var(--primary-brown);
+            border-bottom: 4px solid var(--accent-yellow);
+        }
+
+        .form-container { display: none; }
+        .form-container.active { display: block; }
+
+        h2 { margin: 0 0 5px; font-size: 1.5rem; }
+        p { font-size: 0.85rem; margin-bottom: 1.5rem; color: var(--muted-gold); }
+
+        .form-group { margin-bottom: 1.2rem; text-align: left; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffd84d;
+            border-radius: 8px;
+            box-sizing: border-box;
+            background-color: #fffdec;
+            font-size: 1rem;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent-yellow);
+            box-shadow: 0 0 5px rgba(255, 204, 0, 0.5);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--sidebar-gradient);
+            color: var(--primary-brown);
+            border: 2px solid #ffd84d;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent-yellow);
+            transform: translateY(-2px);
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(74, 60, 0, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--primary-brown);
+            animation: spin 0.8s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        .loading span { display: none; }
+        .loading .spinner { display: block; }
+    </style>
+</head>
+<body>
+
+<div class="auth-card">
+    <div class="tabs">
+        <div id="login-tab" class="tab active" onclick="switchTab('login')">Login</div>
+        <div id="signup-tab" class="tab" onclick="switchTab('signup')">Sign Up</div>
+    </div>
+
+    <div id="login-form" class="form-container active">
+        <h2>Welcome Back</h2>
+        <p>Please log in to your student account.</p>
+        <form onsubmit="handleAuth(event, 'login')">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="student@rnhs.edu.ph" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="submit-btn">
+                <span>Login to Portal</span>
+                <div class="spinner"></div>
+            </button>
+        </form>
+    </div>
+
+    <div id="signup-form" class="form-container">
+        <h2>Create Account</h2>
+        <p>Fill in your details to get started.</p>
+        <form onsubmit="handleAuth(event, 'signup')">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" placeholder="Sandra Marie A. Solis" required>
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="example@gmail.com" required>
+            </div>
+            <div class="form-group">
+                <label>Create Password</label>
+                <input type="password" id="reg-pass" placeholder="••••••••" required>
+            </div>
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" id="reg-confirm" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="submit-btn">
+                <span>Register Account</span>
+                <div class="spinner"></div>
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    
+    function switchTab(mode) {
+        const loginTab = document.getElementById('login-tab');
+        const signupTab = document.getElementById('signup-tab');
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+
+        if(mode === 'login') {
+            loginTab.classList.add('active');
+            signupTab.classList.remove('active');
+            loginForm.classList.add('active');
+            signupForm.classList.remove('active');
+        } else {
+            signupTab.classList.add('active');
+            loginTab.classList.remove('active');
+            signupForm.classList.add('active');
+            loginForm.classList.remove('active');
+        }
+    }
+
+    // Handles the actual redirection
+    function handleAuth(event, type) {
+        event.preventDefault(); // Prevents the form from reloading the page
+        
+        const btn = event.target.querySelector('.submit-btn');
+        
+        // Password check for Sign Up
+        if(type === 'signup') {
+            const pass = document.getElementById('reg-pass').value;
+            const confirm = document.getElementById('reg-confirm').value;
+            if(pass !== confirm) {
+                alert("Passwords do not match!");
+                return;
+            }
+        }
+
+        // Show loading spinner
+        btn.classList.add('loading');
+        btn.disabled = true;
+
+        // Redirect to home.html after 1.2 seconds
+        console.log("Connecting to home.html...");
+        setTimeout(() => {
+            window.location.href = "home.html";
+        }, 1200);
+    }
+</script>
+
+</body>
+</html>

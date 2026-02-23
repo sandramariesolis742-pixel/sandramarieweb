@@ -1,0 +1,155 @@
+/* --- 1. Global Reset & Body --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fff8b3; /* Updated: Match resume background */
+    margin: 0;
+    color: #4a3c00; /* Updated: Dark brown text from resume */
+    line-height: 1.6;
+}
+
+/* --- 2. Header & Navigation --- */
+header {
+    background-color: #ffcf1d; /* Updated: Sidebar gold */
+    color: #4a3c00; /* Updated: Dark brown text */
+    padding: 2.5rem;
+    text-align: center;
+}
+
+header h1 { margin: 0; font-size: 2.2rem; }
+header h2 { margin: 5px 0 0; font-weight: 300; opacity: 0.9; }
+
+nav {
+    background-color: #4a3c00; /* Updated: Dark brown navigation */
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav a {
+    color: #ffdf55; /* Updated: Light yellow text */
+    text-decoration: none;
+    padding: 10px 20px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a.active {
+    border-bottom: 3px solid #ffcc00; /* Updated: Vibrant yellow border */
+    color: #ffffff;
+}
+
+nav a:hover { background-color: #5a4b00; }
+.logout-btn { color: #ff4757; }
+
+/* --- 3. Layout Containers --- */
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    text-align: center;
+    margin: 50px 0 30px;
+    font-size: 2rem;
+    color: #7a6000; 
+}
+
+
+.card {
+    background: linear-gradient(135deg, #fff5b3, #ffef80); 
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(255,200,0,0.3); 
+    margin-bottom: 30px;
+    border: 2px solid #ffd84d; 
+}
+
+.card h3 {
+    margin-top: 0;
+    color: #7a6000; 
+    border-left: 5px solid #ffcc00; 
+    padding-left: 15px;
+}
+
+
+.strand-card, .faculty-grid {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.strand-card, .faculty-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(255,200,0,0.2); 
+    transition: transform 0.3s ease;
+    border: 1px solid #ffd84d; 
+}
+
+.strand-card:hover, .faculty-card:hover { transform: translateY(-5px); }
+
+
+.strand-logo, .faculty-img {
+    width: 150px;           
+    height: 150px;          
+    object-fit: cover;      
+    border-radius: 50%;     
+    border: 4px solid #ffcc00; 
+    margin-bottom: 15px;
+    background-color: #fff;
+    flex-shrink: 0;
+}
+
+
+.event-card-featured {
+    display: flex;
+    background: #ffffff;
+    margin-bottom: 35px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(255,200,0,0.2);
+    border: 1px solid #ffd84d; 
+}
+
+.event-poster {
+    width: 40%;
+    height: auto;
+    object-fit: cover;
+}
+
+.event-details {
+    padding: 30px;
+    flex: 1;
+}
+
+.price-box {
+    background: #fff5b3; 
+    border-left: 4px solid #7a6000; 
+    padding: 10px 15px;
+    margin: 15px 0;
+    font-weight: bold;
+    color: #7a6000;
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    background-color: #4a3c00; 
+    color: #fff;
+    margin-top: 60px;
+}
+
+@media (max-width: 768px) {
+    .strand-card, .event-card-featured {
+        flex-direction: column;
+        text-align: center;
+    }
+    .event-poster { width: 100%; }
+    .faculty-grid { flex-direction: column; align-items: center; }
+}
